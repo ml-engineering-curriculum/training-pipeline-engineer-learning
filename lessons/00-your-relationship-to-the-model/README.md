@@ -39,7 +39,7 @@ Each row is a sibling org: what you hand them, what they hand you, and the role 
 
 | Org | You hand them | They hand you | Your nearest counterpart |
 |-----|---------------|---------------|--------------------------|
-| AI Workforce | Models that are better at real work, plus honest documentation of what they're bad at | Concrete examples of where model quality falls short on real tasks, the raw material for better evals and training data | [AI-Augmented Product Manager](https://github.com/ai-workforce-curriculum/ai-augmented-product-manager-learning) |
+| AI Workforce | Models that are better at real work, plus honest documentation of what they're bad at | Concrete examples of where model quality falls short on real tasks, the raw material for better evals and training data | [AI-Augmented Consultant](https://github.com/ai-workforce-curriculum/ai-augmented-consultant-learning) |
 | AI Startup | An honest read on what's technically feasible, how long it takes, and what it costs to own a model versus renting one | The problems worth owning a model for, and the business case for the data and compute it takes | [Co-Founder / CTO](https://github.com/ai-startup-curriculum/cto-curriculum) |
 | AI Governance | Data provenance, model cards, training-data documentation, and evaluation results they can audit | Data-use rules, documentation standards, and the risk-based evaluation bar a model must clear | [AI Assurance Engineer](https://github.com/ai-governance-curriculum/ai-evaluation-engineer-learning) |
 | AI Engineering | Models, fine-tunes, and embeddings with documented strengths, failure modes, and benchmark results on relevant tasks | Real failure cases and task data from production, which tell them where a fine-tune or a different model would actually help | [Forward Deployed AI Engineer](https://github.com/ai-engineering-curriculum/forward-deployed-engineer-learning) |
@@ -48,7 +48,7 @@ Each row is a sibling org: what you hand them, what they hand you, and the role 
 ## Your ladder
 
 - **Before this role:** [AI Data Engineer](https://github.com/ml-engineering-curriculum/ai-data-engineer-learning), [Fine-Tuning Engineer](https://github.com/ml-engineering-curriculum/fine-tuning-engineer-learning), [Model Evaluation Engineer](https://github.com/ml-engineering-curriculum/model-evaluation-engineer-learning), [NLP Engineer](https://github.com/ml-engineering-curriculum/nlp-engineer-learning), [Senior Machine Learning Engineer](https://github.com/ml-engineering-curriculum/senior-ml-engineer-learning)
-- **After this role:** [Staff Machine Learning Engineer](https://github.com/ml-engineering-curriculum/staff-ml-engineer-learning)
+- **After this role:** [Computer Vision Engineer](https://github.com/ml-engineering-curriculum/computer-vision-engineer-learning), [Recommendation Systems Engineer](https://github.com/ml-engineering-curriculum/recommendation-systems-engineer-learning), [Robotics ML Engineer](https://github.com/ml-engineering-curriculum/robotics-ml-engineer-learning), [Staff Machine Learning Engineer](https://github.com/ml-engineering-curriculum/staff-ml-engineer-learning)
 
 ## Scenario: One model upgrade, six orgs
 
