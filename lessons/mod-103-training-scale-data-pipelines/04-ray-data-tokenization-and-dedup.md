@@ -54,9 +54,9 @@ Core. Its differentiators for this specific job:
 - **Native S3 / GCS support** via `pyarrow.fs`, with the same
   read-write throughput characteristics as a raw `pyarrow` job.
 
-Reference: the Ray Data user guide covers the Dataset API,
-`map_batches`, and `groupby`.
-<!-- needs-research: cite the current https://docs.ray.io/en/latest/data/data.html landing page when authoring. -->
+Reference: the
+[Ray Data user guide](https://docs.ray.io/en/latest/data/data.html)
+covers the Dataset API, `map_batches`, and `groupby`.
 
 Alternatives worth naming so you can defend the choice:
 
@@ -159,10 +159,12 @@ Llama-family dataset papers) is that memorized-verbatim duplicates
 in the training data inflate reported metrics and can leak eval
 data. There are heavier dedup techniques — MinHash / LSH near-dup,
 substring-level dedup à la CCNet, semantic-embedding-space dedup —
-that are worth understanding but out of scope for this chapter; a
-useful survey lives in Lee et al., "Deduplicating Training Data
-Makes Language Models Better" (2022).
-<!-- needs-research: cite Lee et al. 2022 and the CCNet / Common Crawl dedup pipeline when authoring. -->
+that are worth understanding but out of scope for this chapter;
+useful starting points are Lee et al., "Deduplicating Training Data
+Makes Language Models Better" ([arXiv:2107.06499](https://arxiv.org/abs/2107.06499),
+ACL 2022) and Wenzek et al., "CCNet: Extracting High Quality
+Monolingual Datasets from Web Crawl Data"
+([arXiv:1911.00359](https://arxiv.org/abs/1911.00359)).
 
 The specific challenge Ray Data adds: **duplicate detection must
 survive shard boundaries**. If shard 42 and shard 87 each contain
@@ -188,9 +190,11 @@ for it in the job's step time.
 For "same document with minor formatting differences" you need
 MinHash bands + LSH bucketing. Ray Data can host the MinHash actor
 identically to the tokenizer actor; the bucketing pass is another
-groupby. The Llama 2 and Falcon paper appendices describe the
-canonical parameters (typically 5–13 hash bands over shingled
-n-grams).<!-- needs-research: verify the actual bands / shingle sizes cited by Touvron et al. 2023 (Llama 2) and Almazrouei et al. 2023 (Falcon) when authoring. -->
+groupby. Published pipelines pick the hash count, band count, and
+shingle size empirically; the Falcon / RefinedWeb paper documents
+one concrete point in the design space — 9,000 hashes over 5-grams,
+divided into 20 bands of 450 hashes each (Penedo et al., 2023,
+[arXiv:2306.01116](https://arxiv.org/abs/2306.01116)).
 
 **The dedup log.** However you dedup, the job must emit a per-shard
 log of `(input_shard_id, input_row_offset, dup_key, kept_or_dropped)`.

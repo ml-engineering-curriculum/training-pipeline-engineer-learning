@@ -60,10 +60,13 @@ The reader (`streaming.StreamingDataset`) treats a **stream** as
 be composed with per-stream weights so you can, say, hold a 60% code
 / 40% web mix without physically merging the corpora.
 
-Reference: the `mosaicml-streaming` documentation covers the MDS
-format spec, the writer API (`MDSWriter`), and the reader API
-(`StreamingDataset`).
-<!-- needs-research: cite the current https://docs.mosaicml.com/projects/streaming/ MDS format page and the mosaicml/streaming GitHub repo when authoring. -->
+Reference: the
+[`mosaicml-streaming` documentation](https://docs.mosaicml.com/projects/streaming/en/stable/)
+covers the
+[MDS format spec](https://docs.mosaicml.com/projects/streaming/en/stable/preparing_datasets/dataset_format.html),
+the writer API (`MDSWriter`), and the reader API (`StreamingDataset`);
+the source lives at
+[`github.com/mosaicml/streaming`](https://github.com/mosaicml/streaming).
 
 ## The three guarantees Streaming makes
 

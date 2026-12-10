@@ -25,9 +25,9 @@ at least once before the runbook exercise.
   Fine-Tuned Chat Models."** arXiv:2307.09288. Section on
   pretraining data preparation and dedup.
 - **Grattafiori, A., et al. (2024). "The Llama 3 Herd of Models."**
-  Meta AI technical paper. The 15 T-token corpus assembly and its
-  dedup / decontamination pipeline.
-  <!-- needs-research: cite the current Llama 3 paper URL and dedup section when authoring. -->
+  [arXiv:2407.21783](https://arxiv.org/abs/2407.21783). The ~15 T-token
+  corpus assembly and its dedup / decontamination pipeline (see §3.1,
+  "Pre-Training Data").
 - **Kaplan, J., et al. (2020). "Scaling Laws for Neural Language
   Models."** arXiv:2001.08361. Sets the compute-vs.-data budget
   the whole staging discussion hangs on.
@@ -40,11 +40,14 @@ at least once before the runbook exercise.
 - **Aizman, A., Maltby, G., & Breuel, T. (2019). "High Performance
   I/O For Large Scale Deep Learning."** IEEE Big Data 2019. The
   WebDataset design paper.
-- **The MosaicML Streaming design blog series.** The mosaicml
-  engineering blog covers `num_canonical_nodes`, shuffle
-  algorithms (`py1s`, `py1b`, `py1br`, `py1e`, `py2s`), and the
-  resume-state design that MDS depends on.
-  <!-- needs-research: cite the specific mosaicml/streaming blog posts and versioned docs pages when authoring. -->
+- **MosaicML Streaming design notes.** The canonical reference for
+  `num_canonical_nodes`, the shuffle algorithms (`py1s`, `py1b`,
+  `py1br`, `py1e`, `py2s`), and the resume-state design is the
+  versioned
+  [`mosaicml-streaming` documentation](https://docs.mosaicml.com/projects/streaming/en/stable/)
+  and the source in
+  [`github.com/mosaicml/streaming`](https://github.com/mosaicml/streaming);
+  consult both at the exact release you have pinned.
 
 ## Library documentation (primary reference for the code paths)
 
@@ -75,14 +78,17 @@ at least once before the runbook exercise.
 
 ## Object-store and staging references
 
-- **AWS: "Best practices design patterns: optimizing Amazon S3
-  performance."** The S3 performance guide — request-rate targets
-  per prefix, multi-part transfer patterns, and event-driven
-  configuration.
-  <!-- needs-research: cite the current AWS documentation URL and rate numbers when authoring. -->
-- **GCP: "Cloud Storage best practices."** The GCS analog of the
-  above.
-  <!-- needs-research: cite the current Cloud Storage docs URL when authoring. -->
+- **AWS: ["Best practices design patterns: optimizing Amazon S3
+  performance."](https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html)**
+  The S3 performance guide — documents the "at least 3,500
+  PUT/COPY/POST/DELETE or 11,000 GET/HEAD requests per second per
+  partitioned prefix" target, multi-part transfer patterns, and
+  automatic prefix scaling.
+- **GCP: ["Request rate and access distribution
+  guidelines."](https://cloud.google.com/storage/docs/request-rate)**
+  The GCS analog of the above — documents the ~1,000 writes/s and
+  ~5,000 reads/s per-bucket baseline and the gradual ramp-up guidance
+  (no more than doubling the rate per 20 minutes).
 - **AWS Mountpoint for Amazon S3.** A FUSE-based S3 client suitable
   as a per-node staging layer.
 - **Alluxio.** Distributed caching layer with a POSIX-style

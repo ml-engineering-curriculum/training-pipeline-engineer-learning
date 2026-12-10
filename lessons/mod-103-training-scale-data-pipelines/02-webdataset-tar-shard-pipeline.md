@@ -14,12 +14,12 @@ the pipeline can still stall.
 
 Object storage (S3, GCS, MinIO) is optimized for throughput on large
 sequential reads and is *deliberately* not optimized for latency on
-small random reads. The public S3 performance guidance calls out
-"3 500 PUT/COPY/POST/DELETE and 5 500 GET/HEAD requests per second per
-prefixed partition" as the target ceiling for concurrent requests
-against a prefix, and steers users toward multi-megabyte object sizes
-to hit peak throughput per request.
-<!-- needs-research: cite the current AWS S3 "Best practices design patterns: optimizing Amazon S3 performance" doc for the exact numbers when authoring, so this stays fresh. -->
+small random reads. AWS's current S3 performance guide states that a
+bucket supports "at least 3,500 PUT/COPY/POST/DELETE or 11,000
+GET/HEAD requests per second per partitioned prefix" and steers users
+toward multi-megabyte object sizes to hit peak throughput per request
+([AWS: Best practices design patterns: optimizing Amazon S3
+performance](https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html)).
 
 Two rules of thumb follow:
 
@@ -64,9 +64,11 @@ Two shard-format properties are worth internalizing:
    samples it contains, what tokenizer produced them, or how they were
    ordered. That knowledge lives in a **manifest** you own (chapter 7).
 
-Reference: the `webdataset` library README and the "WebDataset — A
-Format for Deep Learning" white paper describe the format
-formally.<!-- needs-research: cite the current github.com/webdataset/webdataset README and the accompanying paper by Aizman et al. when authoring. -->
+Reference: the
+[`webdataset` library README](https://github.com/webdataset/webdataset)
+and Aizman, Maltby, & Breuel, "High Performance I/O For Large Scale
+Deep Learning" ([arXiv:2001.01858](https://arxiv.org/abs/2001.01858),
+IEEE Big Data 2019) describe the format formally.
 
 ## Shard-size arithmetic
 
