@@ -14,16 +14,18 @@ Exercise 4 asks you to port a Megatron-LM job to NeMo and reason
 about what those extra layers do. This chapter builds the map for
 that port.
 
-> **Version note.** NeMo has evolved substantially. NeMo 1.x used
-> `NeMoMegatronBaseModel`, YAML configs, and a `MegatronTrainer`.
-> NeMo 2.0 (introduced in 2024) reorganized the API around
-> `nemo.collections.llm` and PyTorch Lightning 2.x-native
-> `Trainer` + `Strategy` objects. Both APIs still ship. The
-> abstractions described here are conceptual — where APIs differ,
-> the current release's docs are authoritative. `<!-- needs-research:
-> confirm exact class names and module paths for NeMo 2.0 vs 1.x
-> APIs against the currently pinned NeMo release before writing
-> code -->`
+> **Version note.** NeMo has evolved substantially. NeMo 1.x
+> organized Megatron models under
+> `nemo.collections.nlp.models.language_modeling.*` (with
+> `MegatronBaseModel` as the common Lightning base class) and
+> configured runs via Hydra/YAML. NeMo 2.0 (introduced in 2024)
+> reorganized the API around `nemo.collections.llm` plus
+> `nemo.lightning.MegatronStrategy`, and shifted configuration
+> from YAML to Python objects (`GPTConfig`, `OptimizerConfig`,
+> etc.). The abstractions described here are conceptual — where
+> APIs differ, the current release's
+> [migration guide](https://docs.nvidia.com/nemo-framework/user-guide/latest/nemo-2.0/migration/index.html)
+> is authoritative.
 
 ## The abstraction ladder
 
@@ -131,10 +133,12 @@ calls under the hood.
 ## Mapping from Megatron-LM configuration to NeMo
 
 For the port in exercise 4, the following table is the
-mapping most training-team users need. `<!-- needs-research:
-double-check the NeMo 2.0 field names below against current docs;
-1.x uses model.* fields, 2.0 restructures under trainer/model
-namespaces. -->`
+mapping most training-team users need. The YAML keys below reflect
+NeMo 1.x's Hydra config; NeMo 2.0 has
+[moved configuration to Python](https://docs.nvidia.com/nemo-framework/user-guide/latest/nemo-2.0/migration/index.html)
+(e.g. `GPTConfig`, `MegatronStrategy`, and Megatron-Core's
+`OptimizerConfig`), so treat the right-hand column as a conceptual
+mapping rather than a literal string substitution on 2.0.
 
 | Megatron-LM (CLI flag)                             | NeMo (YAML key)                                       |
 |----------------------------------------------------|-------------------------------------------------------|
@@ -208,11 +212,12 @@ post-training run is that it packages:
   templates, sequence packing, and loss masking.
 - **PEFT.** LoRA / adapters, with sharding-aware injection into a
   Megatron-Core model.
-- **Preference optimization.** DPO and related algorithms
-  (`nemo-aligner` / `nemo.collections.nlp.models.rl` in older
-  releases). `<!-- needs-research: RLHF library naming has changed
-  across NeMo releases; verify current module path before writing
-  code. -->`
+- **Preference optimization.** DPO and related algorithms ship in
+  a companion repo rather than the main NeMo package: historically
+  [NeMo-Aligner](https://github.com/NVIDIA/NeMo-Aligner)
+  (`nemo_aligner.algorithms.dpo` et al.), with the newer
+  [NeMo RL](https://github.com/NVIDIA-NeMo/RL)
+  (`nemo_rl.algorithms.*`) as the current path for new work.
 - **Reward-model training.** A separate `Model` for training
   reward models with Megatron-Core.
 

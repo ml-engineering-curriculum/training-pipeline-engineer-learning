@@ -123,9 +123,12 @@ model:
 Launch NeMo with the same GPU count and TP/PP configuration as
 the Megatron run.
 
-`<!-- needs-research: verify the exact NeMo YAML key names for the
-currently-pinned NeMo release before shipping the solution;
-some fields differ between NeMo 1.x and 2.0. -->`
+Note: the YAML above matches NeMo 1.x's Hydra-based config. If
+your pinned NeMo release is 2.0, the equivalent configuration is
+expressed in Python (`GPTConfig`, `MegatronStrategy`,
+Megatron-Core's `OptimizerConfig`) rather than YAML — see the
+[NeMo 2.0 migration guide](https://docs.nvidia.com/nemo-framework/user-guide/latest/nemo-2.0/migration/index.html)
+for the field-by-field translation.
 
 ### Part C — The parity check
 

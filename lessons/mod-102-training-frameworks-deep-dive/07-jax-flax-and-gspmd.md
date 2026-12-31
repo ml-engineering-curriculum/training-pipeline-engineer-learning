@@ -179,11 +179,12 @@ things to know:
   Modules are `@dataclass`-style classes with a `__call__` method,
   and you use `.init(rng, x)` to obtain a parameter pytree.
 - **`flax.nnx`** — the newer imperative module system introduced
-  in 2024, with mutable state and closer feel to PyTorch. `<!--
-  needs-research: NNX is evolving; confirm whether NNX is
-  production-ready for 3B+ pretraining with the current Flax
-  release before recommending it as the default for the module's
-  exercise. -->`
+  in 2024, with mutable state and closer feel to PyTorch. The Flax
+  team [recommends NNX](https://flax.readthedocs.io/en/latest/why.html)
+  as the path forward for new projects, while large existing
+  JAX/Flax LLM codebases (MaxText, EasyLM, T5X-derived stacks)
+  remain on Linen — so which one to standardize on in a production
+  pretraining run is a team-level call, not a settled default.
 
 A Flax parameter pytree is just a nested dict of `jax.Array`s.
 Sharding a Flax model amounts to constructing a matching
